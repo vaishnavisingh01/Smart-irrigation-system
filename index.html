@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Irrigation Dashboard</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Smart Irrigation System</h1>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul>
+                <li>Dashboard</li>
+                <li>Sensors</li>
+                <li>Irrigation Control</li>
+                <li>Alerts</li>
+                <li>Settings</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Cards -->
+            <div class="cards">
+                <div class="card" id="moistureCard">Soil Moisture</div>
+                <div class="card" id="tempCard">Temperature</div>
+                <div class="card" id="humidityCard">Humidity</div>
+                <div class="card" id="pumpCard">
+                    Pump Status<br>
+                    <span id="pumpStatusText">OFF</span><br><br>
+                    <button id="pumpBtn">Turn ON</button>
+                    <br><br>
+                    <label>
+                        <input type="checkbox" id="autoMode">
+                        Auto Mode
+                    </label>
+                </div>
+            </div>
+            <div id="alertBox" style="display:none; margin-bottom:15px; padding:15px; background:#fee2e2; color:#991b1b; border-radius:8px; font-weight:bold;">
+                 ⚠ Low Soil Moisture! Irrigation required.
+            </div>
+
+
+
+            <!-- Charts -->
+            <div class="charts">
+                <div class="chart-box">
+                    <canvas id="moistureChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <canvas id="waterUsageChart"></canvas>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Link JS -->
+    <script src="script.js"></script>
+</body>
+</html>
